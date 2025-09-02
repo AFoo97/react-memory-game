@@ -1,0 +1,58 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; }
+.header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.title { font-size: 2rem; font-weight: 800; }
+.subtitle { color: #475569; }
+
+.scoreboard {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+.score { font-weight: 700; color: #0f172a; }
+.score small { color: #64748b; }
+.btn {
+  background: #0ea5e9;
+  color: white;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: 1rem;
+  width: 100%;
+}
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.6rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  transition: transform 0.1s;
+}
+.card img { width: 100%; object-fit: contain; aspect-ratio: 1/1; }
+.card h3 { font-size: 1rem; text-transform: capitalize; }
+.footer { text-align: center; color: #64748b; margin-top: 1rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}

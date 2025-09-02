@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Scoreboard from './components/Scoreboard';
+import CardGrid from './components/CardGrid';
+import { useMemoryGame } from './hooks/useMemoryGame';
 
-function App() {
-  const [count, setCount] = useState(0)
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+export default function App() {
+const {
+cards,
+score,
+best,
+loading,
+error,
+handleCardClick,
+loadNewDeck,
+} = useMemoryGame({ cardCount: 12 });
+
+
+return (
+<div className="app">
+<header className="container header">
+<h1 className="title">React Memory Game</h1>
+<p className="subtitle">Don’t click the same Pokémon twice!</p>
+<Scoreboard score={score} best={best} onReset={loadNewDeck} disabled={loading} />
+</header>
+
+
+<main className="container">
+{error ? (
+<div className="error">{error}</div>
+) : (
+<CardGrid cards={cards} onCardClick={handleCardClick} loading={loading} />
+)}
+</main>
+
+
+<footer className="footer">
+Can you memorise them all?
+</footer>
+</div>
+);
 }
-
-export default App
